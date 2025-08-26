@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagina o que tem no meu pack?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #111;
+      color: #ff0044;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      text-align: center;
+    }
+    video {
+      max-width: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 40px #ff0044;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 2em;
+      font-weight: bold;
+      display: none; /* Oculta até o vídeo terminar */
+      text-shadow: 2px 2px 10px #000;
+    }
+  </style>
+</head>
+<body>
+  <video id="video" controls>
+    <source src="video.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+  <div id="mensagemFinal" class="message">Vídeo Expirado Amor 💔</div>
+
+  <script>
+    const video = document.getElementById('meuVideo');
+    const mensagem = document.getElementById('mensagemFinal');
+
+    video.addEventListener('ended', () => {
+      mensagem.style.display = 'block'; // Mostra a mensagem quando o vídeo termina
+    });
+  </script>
+</body>
+</html>
